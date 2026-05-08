@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "outline-variant": "#cfc4c5",
+                        "surface-container-low": "#f3f3f3",
+                        "on-background": "#1b1b1b",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb4a6",
+                        "surface-bright": "#f9f9f9",
+                        "background": "#f9f9f9",
+                        "tertiary-container": "#380c06",
+                        "primary-fixed": "#e2e2e2",
+                        "on-primary-container": "#848484",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface": "#f9f9f9",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-surface-variant": "#4c4546",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#6f362c",
+                        "surface-tint": "#5e5e5e",
+                        "surface-container-highest": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e8e8e8",
+                        "on-tertiary-fixed": "#380c06",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#636451",
+                        "primary-container": "#1b1b1b",
+                        "tertiary-fixed": "#ffdad4",
+                        "secondary": "#5e604d",
+                        "surface-variant": "#e2e2e2",
+                        "outline": "#7e7576",
+                        "surface-dim": "#dadada",
+                        "secondary-container": "#e1e1c9",
+                        "inverse-primary": "#c6c6c6",
+                        "on-primary-fixed": "#1b1b1b",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#e4e4cc",
+                        "on-surface": "#1b1b1b",
+                        "on-secondary-fixed-variant": "#474836",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary-container": "#b87164",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "grid-margin": "16px",
+                        "xl": "48px",
+                        "lg": "32px",
+                        "grid-gutter": "12px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "button-text": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                        "title-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "button-text": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 10px;
+            gap: 12px;
+        }
+        .masonry-item-sm { grid-row-end: span 40; }
+        .masonry-item-md { grid-row-end: span 55; }
+        .masonry-item-lg { grid-row-end: span 70; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface sticky top-0 z-50 flex justify-between items-center w-full px-grid-margin py-xs h-16">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md tracking-tighter text-primary dark:text-primary-fixed-dim">STYLECURATE</span>
+<nav class="hidden md:flex items-center gap-sm ml-lg">
+<a class="text-primary dark:text-primary-fixed-dim font-bold font-label-caps text-label-caps hover:opacity-80 transition-opacity" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps hover:opacity-80 transition-opacity" href="#">Discover</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps hover:opacity-80 transition-opacity" href="#">Categories</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps hover:opacity-80 transition-opacity" href="#">Saved</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm flex-1 max-w-md mx-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-body-md focus:ring-1 focus:ring-primary" placeholder="Search trends, brands, or styles..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity">tune</button>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity">person</button>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity">shopping_bag</button>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-grid-margin pb-xl">
+<!-- Hero Section -->
+<section class="relative w-full h-[716px] rounded-xl overflow-hidden mt-sm mb-xl">
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-fashion editorial photograph of a model walking down a minimalist concrete street at golden hour. The model wears a sophisticated beige linen ensemble with sharp tailoring. The lighting is warm and directional, creating long shadows and highlighting the rich textures of the fabric. The overall mood is aspirational, premium, and calm, perfectly aligning with a minimalist luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg68sZeW6-OBbbsgHIE-kdqiMTrUgmuFlX_yMwQq4A3XaKOovCFGpizvPe0qVJDOjg8Sijtcie_bC1OBUJeaH9uZ7pzgMJ8hrB3goieYE4Sry2LJ9AcjSvdSJcjYGxGDr96ZcUGgUO0rmmiggE5_NRNA50Q7SQVUKyRxPJXP50Wh4s8-MB_HOb8GPbhtZpujbzx7UZIrvnK3lQ_cpqZWHWIKTuYirEyCodoRnAH0MDxqSoH5fRa1C6YSF9MCgxgyZ9PYJW9sbEIvBI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex flex-col justify-end p-xl">
+<h1 class="font-display-lg text-display-lg text-white mb-xs max-w-2xl">Curation for the Conscious Minimalist</h1>
+<p class="text-white/90 font-body-md max-w-md mb-md">Discover the intersection of editorial elegance and everyday accessibility. Handpicked styles from India's leading platforms.</p>
+<button class="bg-white text-primary px-xl py-sm rounded-full font-button-text text-button-text self-start hover:scale-105 transition-transform duration-200">View Latest Curation</button>
+</div>
+</section>
+<!-- Shop by Category (Horizontal Grid) -->
+<section class="mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-md text-headline-md">Shop by Category</h2>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="#">View All</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-6 gap-sm">
+<!-- Category Cards -->
+<div class="flex flex-col items-center gap-xs cursor-pointer group">
+<div class="w-full aspect-square rounded-full bg-surface-container-high overflow-hidden group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="A minimalist close-up of a flowing silk dress in a soft sage green color, hanging against a clean white wall. Soft morning light creates gentle shadows on the fabric, emphasizing its premium texture and graceful drape. The shot is clean, centered, and focuses on the elegance of the material." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGWkoulSH4jKOAxy7Nl66xSGaK-UD85c_R0tRp3TZ1W1tDMBUlJK8UyQ149F0Ayiiz1QTLHd0UQvkCMBNtuMOqdBBMTanhZLLiPavJhDw0z6UGryRSuT-O0ZF95aS77GCx1itARiaFnld4pVXi0MTlQWXMefqIUN55P_t-5dU8RMfG3pt5JwLFPb1KzZB45OVNGXsjtbKa--vicHPk-Z5w_Q51GDbCqZOJmmlaHKwREgSeSf6mph8FI_yeGnIhLfkrKgIYfXUTSae0"/>
+</div>
+<span class="font-title-sm text-title-sm">Dresses</span>
+</div>
+<div class="flex flex-col items-center gap-xs cursor-pointer group">
+<div class="w-full aspect-square rounded-full bg-surface-container-high overflow-hidden group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="A tailored wool blazer in a warm camel tone, styled over a crisp white shirt. The image is shot from a high angle on a minimalist beige background. The focus is on the sharp lapels and high-quality stitching, conveying a sense of timeless office-to-evening style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw5h9pLjQ943EoaZi6PYciBcGD2SZ6PL5azREhgV3Dbq2mFd3XSfhzPK5E_PQnuKankz1I8bapv0hU4HsjaoZJ_nMLdsfb3fbDux1_Vvg7B5OgOaioEPoXOOti91nFucVfVHwlvpi3PAsdKZGWOjgy8UszrTOPFQFyhOgoNytmUIt7bMoo4b_RqDjByIJWuoyHPCtlS0DMLu-BjLymRawETz1avxBRuoxPGmKB7CwApujev7TP5yFYT5hvGVyBkIA3pR-UWwNXloIa"/>
+</div>
+<span class="font-title-sm text-title-sm">Outerwear</span>
+</div>
+<div class="flex flex-col items-center gap-xs cursor-pointer group">
+<div class="w-full aspect-square rounded-full bg-surface-container-high overflow-hidden group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="Minimalist gold jewelry pieces including a thick chain necklace and geometric earrings, arranged artfully on a raw stone surface. The lighting is sharp, creating dramatic highlights and shadows that emphasize the polished metal finish against the rough texture of the stone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZxVgS_8sHZVKycjybnJ-j3UL9IRpREzMrFCc_zuIwfoONi_qkomGVzvarVIlEDNuDwT8ow-QUvK8qXNyfVzTlzYbYu-KYOeikGudH1K1rbPyKaHEZD9lX9WV_QNWTCcaxIKVpXfgyoBQ2Mn94RYzQOuRS4YYIvUfb1ooEl8cherlpgqY5WGgu-BOJ1JFpoL_jzc5wRJCPbAGJsiDaEe-0o6VFDBZXK0Jp951nTmHwd0NsnM4Vq7nYwDvNgFy7jbLtysnA2CI9AX_7"/>
+</div>
+<span class="font-title-sm text-title-sm">Accessories</span>
+</div>
+<div class="flex flex-col items-center gap-xs cursor-pointer group">
+<div class="w-full aspect-square rounded-full bg-surface-container-high overflow-hidden group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="Pair of sleek, modern leather loafers in deep espresso brown, placed on a light oak floor. A single leaf shadow falls across the shoes, adding a touch of nature and serenity. The photography style is high-end lifestyle, focusing on craftsmanship and clean lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUJ_Vq_GSrqJPxFxEj6DAzd7KK8u4JqNtA3MmvEBj45xsS3nJa9-bMzq3BVjb5ozgzNoYBekmMlQeuFxU2NScd8K9E0eW-R_lRgKLvy3HXClxap-IG6yjONfxFoMSc3LrBlu8rXlJGYvesW961YktkjTNLE8etK-v2jqGZ3zDhdQDu0QMaQ0Y6LFyqkvv-e8W9PgNAwfDH8vA91L2-T7dndxmCxFSHCooVrC9uxRzU9WMMEeCvvZ4G02rsO1kc6D-Qfb_OC0oCTBVC"/>
+</div>
+<span class="font-title-sm text-title-sm">Footwear</span>
+</div>
+<div class="flex flex-col items-center gap-xs cursor-pointer group">
+<div class="w-full aspect-square rounded-full bg-surface-container-high overflow-hidden group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="A stack of high-quality denim jeans in various shades of indigo and light wash, neatly folded on a minimalist wooden bench. The texture of the denim is palpable under soft, diffused lighting, suggesting durability and classic style in a bright, modern setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV2955elAoFpUVZeI11SxhjLJuXOQ5HFG93ugpb6zj9xjmyTL8fT5DUd0hiig1Mut8bfCZA3KrZ0WmPTfkfZfw7bCnjPr6vsnFBbtT6QWpGisACyKczGg1Gxj_StYeHOC-ZAvPfm0Q5tAmMQpzqHnfKwOThoWobzJ6Y_s9xbc_joRhTmwz0ZgBJADqWw4FIagLplS3HfhOBWG1wRzHgVf5KqIMCq5AvXZHxpc1ze0VqTgCdT3BrsuhBDqaayVbCxSsXzcscokEsE7T"/>
+</div>
+<span class="font-title-sm text-title-sm">Denim</span>
+</div>
+<div class="flex flex-col items-center gap-xs cursor-pointer group">
+<div class="w-full aspect-square rounded-full bg-surface-container-high overflow-hidden group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="A collection of premium cotton t-shirts in neutral tones like sand, charcoal, and cream, draped over a minimal metal rail. The background is a clean studio white, emphasizing the purity of form and the quality of the essential wardrobe pieces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChiQRZWfiFRSFWbfBNMrVZh5SrsHZq9Tn1XjLK0791rmTIdRM677EgzOGG64YJIvUoqDy0Fg7Ybb73OyxNSlkr9aUdhi-mX_DIAkpwwyZ6cwbJ-IcDWeMfqFNXn6dmUBrmKnqwC96Vm-pOHKQ6_TSWltXOZSCXiw3OtDKUHcyBXc55F39VU-qCm8l_RIfcjuiR_F1eOFk9an8ZdIDeevOU3WcPoDAu3-Sad7BZ5VBeWsZ7vtXy8F9rnJp-4sLV3eghU4Mubollfkpl"/>
+</div>
+<span class="font-title-sm text-title-sm">Basics</span>
+</div>
+</div>
+</section>
+<!-- Viral Reels / Bestsellers (Masonry) -->
+<section class="mb-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-md gap-xs">
+<div>
+<h2 class="font-headline-md text-headline-md">Seen on Viral Reels</h2>
+<p class="text-on-surface-variant font-body-md">The trendiest outfits blowing up your feed right now.</p>
+</div>
+<div class="flex gap-xs">
+<button class="px-md py-xs rounded-full bg-primary text-on-primary font-button-text text-button-text">Bestsellers</button>
+<button class="px-md py-xs rounded-full border border-outline text-on-surface-variant font-button-text text-button-text hover:bg-surface-container-low">Latest Finds</button>
+</div>
+</div>
+<div class="masonry-grid">
+<!-- Card 1 -->
+<div class="masonry-item-lg group relative overflow-hidden rounded-xl bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A stylish woman leaning against a vintage car in a bustling Indian city street. She wears an oversized white blazer and wide-leg trousers. The image is high-contrast with a cinematic film grain, capturing a candid, social-media influencer aesthetic with vibrant yet controlled colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASFafoqpJ14Gfs3xXhzUFs0DuZBqtyRWswJ4jjwVr4Emfg7zpLnbrFBDj7w-7v96lU3kq1JMVc2joA7ae4BTF5dNy0xY2vzYyNzPDPJccTyml1g5D9fq9GRFKGz9hMlSHesuOdRmCtf68dW7am9jEuXD2btn6p8XE17ga9VeIif3c_k9Ztt9s_GEh2n8DZw2ztUwlTff-YiZZlGqrHnhbCuVIVF0ZqGiAY2pwNcwKv3zMEGN0plqxiAqxJ7udpUo-8zJECcTfOd58e"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<button class="w-full bg-primary text-on-primary py-xs rounded-lg font-button-text text-button-text flex items-center justify-center gap-xs">
+                            View Product <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+</button>
+</div>
+<div class="absolute top-sm right-sm bg-white/90 px-xs py-1 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-[10px] font-bold">12k</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="masonry-item-sm group relative overflow-hidden rounded-xl bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up aesthetic shot of a designer handbag and a coffee cup on a marble table in an outdoor cafe. Soft sunlight filters through leaves, creating beautiful dappled patterns. The style is 'clean girl' aesthetic, with muted beige and cream tones dominating the frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjvLZa3IR2Ga9WD2sii2vJt6BATv9kz6_3XuR5P9Z-ONbjtqbcgacOXZOvCA4S2Q__HV2ec80VDB-5oTw_3cMxci5F0AlI_pgsiurq9gT6fKb4SF-uBdbHDEC0RPJcS--0mEQPxKBrBCfbhMI3XtA55VxYsxJ5uh_rD5fJVVhtcYAaluHOufMtyhSbdzWdUbdcsSGHxE5SNGOOrb09-Gm_F4vVDSaGqm5sEMo6IFYtyLkv9jQTLyrWCMecKgIXN1MJ1xS0ss_kVg8B"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<button class="w-full bg-primary text-on-primary py-xs rounded-lg font-button-text text-button-text">Shop the Look</button>
+</div>
+<div class="absolute top-sm left-sm bg-primary/80 text-white px-xs py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Amazon</div>
+</div>
+<!-- Card 3 -->
+<div class="masonry-item-md group relative overflow-hidden rounded-xl bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-angle shot of a person wearing trendy chunky sneakers and oversized joggers, walking across a modern bridge with architectural lines. The lighting is bright and cool-toned, emphasizing a sporty, urban Gen-Z street style. High focus on footwear textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlYKSRl1BY62h4LmTUofbppvG8hmvBYz_lxNsJ4uHaWEGHzDmBBYVox3LRVFG3sqazk2Gf_fGEN_PHmIs6DFwJ5zMa-9AJDn44oBpte8d9qTswXjJLlqMWUYSHfKLhosk2viAFnn705VKh5cJN2Zd_QNWHPlFnEhj6vHvvRqCp5KJTfMOgx6YDW8-BxKiH5ItHRgeTirmBf8esGVWBSd5ZpnOp_my4ekvmL9zRoiPD8yGF2WNsMX6EeJhQV5_BmN0US9uCpmqNNDwD"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<button class="w-full bg-primary text-on-primary py-xs rounded-lg font-button-text text-button-text">View Details</button>
+</div>
+<div class="absolute top-sm right-sm bg-white/90 px-xs py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bookmark</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="masonry-item-lg group relative overflow-hidden rounded-xl bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An editorial shot of a model in a vibrant pink monochromatic suit standing in front of a contrasting sage green wall. The composition is bold and symmetrical. Lighting is flat and studio-quality, making the colors pop intensely in a high-fashion magazine style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXbWyhrCshIaCV7vvirGuD9aZ6_lFg08FQpw9PgzxUhOU63Qht9czjMIR2eeLZTXRcu9OlvI_zVhs_jN4QOmVFaDcspXC5jzwneHOn9SS4yyMYGtHjEQ2qLud7TqXxdt60VM5iEK-k5YrUq6oMd6og3U_bylkdi37xbyUDVlbSwdCTC0x6Um3Km_XSBMq6NRGMARLq4TyboiDvwd0dyffcjcFyLXiPq3Ngx7okWDFJCm-FCQ0RUPFZc5C1wPOg4CVbPYkW0-eM6kNf"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<button class="w-full bg-primary text-on-primary py-xs rounded-lg font-button-text text-button-text">Shop Now</button>
+</div>
+<div class="absolute top-sm left-sm bg-secondary text-white px-xs py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Myntra</div>
+</div>
+<!-- Card 5 -->
+<div class="masonry-item-sm group relative overflow-hidden rounded-xl bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Candid street style photography of a group of friends laughing, wearing various styles of denim and graphic tees. The background is a blurred cityscape at dusk with warm city lights. The mood is energetic, youthful, and authentic, with a natural warm color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB69UbCNiw7La2AR09BaJES_tBwfyRBD1YuZbPbYvwiEnjbdL3PwNGTseU8GUVGptG6ShTEASAt9eJUYHXpGTbdtq4uIuAak-fZfXn-nr7QnJZBZpofiSTNazu0qIDcdBEnNUV9R7014v6zRrOBunqzPAvtxhzfNAATY3aJosdojCE5uFjm8DGbe1EHT8fNF9zybNf056OpLIEcxLcABL7Uqeddu76yFxCN0dYXSgmlxJoYAxuBU3pvOs_aKNxlMNqjC-AXq1ZMJ8Cl"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<button class="w-full bg-primary text-on-primary py-xs rounded-lg font-button-text text-button-text">Get the Vibe</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Fashion on a Budget (Side-by-Side) -->
+<section class="mb-xl pt-lg border-t border-outline-variant">
+<div class="text-center mb-xl max-w-2xl mx-auto">
+<h2 class="font-headline-md text-headline-md mb-xs">Fashion on a Budget</h2>
+<p class="text-on-surface-variant font-body-md">Luxury looks don't have to break the bank. Explore our curated under-₹999 and under-₹1999 collections.</p>
+</div>
+<div class="grid md:grid-cols-2 gap-xl">
+<!-- Under 999 -->
+<div class="relative h-[500px] group overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A minimalist layout of several stylish budget finds: a pair of trendy sunglasses, a small woven bag, and a simple ribbed tank top. The items are neatly arranged on a pristine white surface with soft side-lighting that gives them an expensive, premium look despite their affordable price point." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7r2l0eIqmrf5njhhBm4dao9MjQEoc_yW7SXSTnOfiaAcxudil9LV0QYzbuMIP5Jif3c9PODitn0ufxmK_KzLOO_DEQsaixQdi_shWvn_cE--2qhB0gEfkgvrQX1M47bdyNK1u_1zVh5J-cyDszcCv84l2DOU1IPcgkb0qQd-xQrFR-FHWj5IuT6kBUuybno8CFQSV4Z51qthcrR09YUPIkZWyiZrGpsMYj3-9VY04RmURQ34s4JD0qqww0pDDQ7uFCt7zwHXAr0zr"/>
+<div class="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-center p-xl">
+<span class="font-label-caps text-label-caps text-white mb-xs tracking-[0.2em]">CURATED SELECTION</span>
+<h3 class="font-display-lg text-display-lg text-white mb-md">Under ₹999</h3>
+<button class="bg-white text-primary px-lg py-sm rounded-full font-button-text text-button-text hover:scale-105 transition-transform">Explore Deals</button>
+</div>
+</div>
+<!-- Under 1999 -->
+<div class="relative h-[500px] group overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A sophisticated outfit featuring a pleated midi skirt and a cashmere-blend sweater, displayed on a high-end dress form in a bright studio. The background is a soft beige, and the lighting is airy and diffused, suggesting high quality and refined taste at a mid-range price point." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByJn3RNU7BIW7AYQYuMfOKIzbDC3RlSe8uC7VgebX_JNMNlprFIS3CZlff2Ef3dTQK9-Aw60Z5VpdHfttQB9BLLa_0jKaC_yb5SJ0oyZhe44X3ViUxSdttdV-eywVs2lKRZjWjeEQbtnBwRfJyV3nmEr-RBo8RpIqd94eb1OlBFcGP2Z_8a3pWUjbqzcj223TiJWADYLd2zfr5szAq7tCTC56qxBHSXoW7ExbfozLFFyysiEpdUxF_N_h443xdvWiNSP4d_TG1pExu"/>
+<div class="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-center p-xl">
+<span class="font-label-caps text-label-caps text-white mb-xs tracking-[0.2em]">PREMIUM PICKS</span>
+<h3 class="font-display-lg text-display-lg text-white mb-md">Under ₹1999</h3>
+<button class="bg-white text-primary px-lg py-sm rounded-full font-button-text text-button-text hover:scale-105 transition-transform">Shop Premium</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-grid-margin py-lg flex flex-col items-center text-center gap-sm bg-surface-container-low dark:bg-surface-container-low">
+<div class="font-headline-md text-headline-md text-primary mb-sm">STYLECURATE</div>
+<div class="flex flex-wrap justify-center gap-md mb-md">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Affiliate Policy</a>
+</div>
+<p class="font-body-md text-body-md text-secondary dark:text-secondary-fixed max-w-xl">
+            © 2024 StyleCurate India. Affiliate Disclosure: We may earn commissions from partner links.
+        </p>
+</footer>
+</body></html>

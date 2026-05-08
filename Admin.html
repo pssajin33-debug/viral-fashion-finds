@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#1b1d0e",
+                    "outline-variant": "#cfc4c5",
+                    "surface-container-low": "#f3f3f3",
+                    "on-background": "#1b1b1b",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb4a6",
+                    "surface-bright": "#f9f9f9",
+                    "background": "#f9f9f9",
+                    "tertiary-container": "#380c06",
+                    "primary-fixed": "#e2e2e2",
+                    "on-primary-container": "#848484",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#303030",
+                    "primary": "#000000",
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface": "#f9f9f9",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-surface-variant": "#4c4546",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#6f362c",
+                    "surface-tint": "#5e5e5e",
+                    "surface-container-highest": "#e2e2e2",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e8e8e8",
+                    "on-tertiary-fixed": "#380c06",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#636451",
+                    "primary-container": "#1b1b1b",
+                    "tertiary-fixed": "#ffdad4",
+                    "secondary": "#5e604d",
+                    "surface-variant": "#e2e2e2",
+                    "outline": "#7e7576",
+                    "surface-dim": "#dadada",
+                    "secondary-container": "#e1e1c9",
+                    "inverse-primary": "#c6c6c6",
+                    "on-primary-fixed": "#1b1b1b",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed-dim": "#c8c8b0",
+                    "tertiary": "#000000",
+                    "secondary-fixed": "#e4e4cc",
+                    "on-surface": "#1b1b1b",
+                    "on-secondary-fixed-variant": "#474836",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-tertiary-container": "#b87164",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "xs": "8px",
+                    "sm": "16px",
+                    "grid-margin": "16px",
+                    "xl": "48px",
+                    "lg": "32px",
+                    "grid-gutter": "12px",
+                    "md": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "button-text": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "title-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "button-text": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f9f9f9; }
+        ::-webkit-scrollbar-thumb { background: #e2e2e2; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-surface border-r border-outline-variant flex flex-col fixed h-full z-40 hidden md:flex">
+<div class="px-grid-margin py-lg">
+<h1 class="font-headline-md text-headline-md tracking-tighter text-primary">STYLECURATE</h1>
+</div>
+<nav class="flex-1 px-sm space-y-xs">
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg bg-primary-container text-on-primary font-bold transition-transform duration-200 scale-102" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-opacity duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-caps text-label-caps">Products</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-opacity duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="link">link</span>
+<span class="font-label-caps text-label-caps">Affiliate Links</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-opacity duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-caps text-label-caps">Analytics</span>
+</a>
+</nav>
+<div class="p-sm mt-auto border-t border-outline-variant">
+<div class="flex items-center gap-sm px-sm py-xs">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="person">person</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps">Admin User</span>
+<span class="text-[10px] text-on-surface-variant">Sign Out</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 min-w-0">
+<!-- Top Header (Contextual TopAppBar) -->
+<header class="flex justify-between items-center w-full px-grid-margin py-xs h-16 bg-surface z-30 sticky top-0">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="menu_open">menu_open</span>
+<h2 class="font-title-sm text-title-sm text-primary">Workspace / Dashboard</h2>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative flex items-center bg-surface-container-low rounded-full px-sm py-1 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md py-1 px-xs w-48" placeholder="Search data..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity" data-icon="tune">tune</span>
+</div>
+</header>
+<div class="p-grid-margin space-y-lg">
+<!-- Horizontal Stats Bar -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-grid-gutter">
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-outline-variant flex flex-col gap-xs transition-transform hover:scale-[1.01]">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TOTAL CLICKS</span>
+<span class="material-symbols-outlined text-primary" data-icon="ads_click">ads_click</span>
+</div>
+<div class="font-headline-md text-headline-md">124.5k</div>
+<div class="flex items-center gap-xs text-[12px] text-secondary">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span>+12.4% from last month</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-outline-variant flex flex-col gap-xs transition-transform hover:scale-[1.01]">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TOTAL REVENUE</span>
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+</div>
+<div class="font-headline-md text-headline-md">₹8,42,200</div>
+<div class="flex items-center gap-xs text-[12px] text-secondary">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span>+8.2% from last month</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-outline-variant flex flex-col gap-xs transition-transform hover:scale-[1.01]">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">ACTIVE AFFILIATES</span>
+<span class="material-symbols-outlined text-primary" data-icon="group">group</span>
+</div>
+<div class="font-headline-md text-headline-md">342</div>
+<div class="flex items-center gap-xs text-[12px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]" data-icon="horizontal_rule">horizontal_rule</span>
+<span>Steady growth</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-outline-variant flex flex-col gap-xs transition-transform hover:scale-[1.01]">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CONVERSION RATE</span>
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+</div>
+<div class="font-headline-md text-headline-md">3.4%</div>
+<div class="flex items-center gap-xs text-[12px] text-error">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_down">trending_down</span>
+<span>-0.5% from last month</span>
+</div>
+</div>
+</section>
+<!-- Main Workspace Area (Add Product & Table) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<!-- Add New Product Form -->
+<section class="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant p-lg overflow-hidden">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md text-primary">Add New Product</h3>
+<div class="flex gap-xs">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-1 rounded-full text-[10px] font-bold">DRAFT SAVED</span>
+</div>
+</div>
+<form class="space-y-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Product Name</label>
+<input class="bg-surface border border-outline-variant rounded-lg p-sm font-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="e.g. Minimalist Linen Co-ord Set" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Brand Partner</label>
+<select class="bg-surface border border-outline-variant rounded-lg p-sm font-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none">
+<option>Amazon</option>
+<option>Myntra</option>
+<option>Flipkart</option>
+<option>Ajio</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Affiliate URL</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded-lg p-sm font-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="https://..." type="url"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant" data-icon="link">link</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Price (INR)</label>
+<input class="bg-surface border border-outline-variant rounded-lg p-sm font-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="2999" type="number"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Category &amp; Tags</label>
+<input class="bg-surface border border-outline-variant rounded-lg p-sm font-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="Fashion, Summer, Ethnic, Sustainable..." type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Upload Imagery</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl h-40 flex flex-col items-center justify-center gap-xs bg-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="cloud_upload">cloud_upload</span>
+<span class="text-body-md">Drag and drop high-res editorial shots</span>
+<span class="text-[12px] text-on-surface-variant">JPG, PNG up to 10MB</span>
+</div>
+</div>
+<div class="pt-sm flex justify-end gap-sm">
+<button class="px-lg py-sm font-button-text text-button-text border border-outline text-primary rounded-full hover:bg-surface-container-low transition-colors" type="button">Discard</button>
+<button class="px-xl py-sm font-button-text text-button-text bg-primary text-on-primary rounded-full hover:opacity-90 transition-opacity" type="submit">Publish Product</button>
+</div>
+</form>
+</section>
+<!-- Activity Feed / Quick Tips (Right Sidebar Column) -->
+<section class="lg:col-span-4 space-y-md">
+<div class="bg-primary text-on-primary p-lg rounded-xl shadow-lg flex flex-col gap-sm">
+<h4 class="font-title-sm text-title-sm">Curation Tip</h4>
+<p class="text-body-md opacity-90">Editorial shots with warm lighting and minimalist backgrounds perform 40% better for Gen-Z audiences.</p>
+<a class="text-[12px] font-bold underline" href="#">View Performance Data</a>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg space-y-md">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant">Recent Activity</h4>
+<div class="space-y-sm">
+<div class="flex gap-sm items-start">
+<div class="mt-1 w-2 h-2 rounded-full bg-secondary"></div>
+<div class="flex flex-col">
+<span class="text-body-md leading-tight">Amazon: Floral Midi Dress Sold</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">2 Minutes Ago</span>
+</div>
+</div>
+<div class="flex gap-sm items-start">
+<div class="mt-1 w-2 h-2 rounded-full bg-secondary"></div>
+<div class="flex flex-col">
+<span class="text-body-md leading-tight">New Affiliate Link Created</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">45 Minutes Ago</span>
+</div>
+</div>
+<div class="flex gap-sm items-start">
+<div class="mt-1 w-2 h-2 rounded-full bg-secondary"></div>
+<div class="flex flex-col">
+<span class="text-body-md leading-tight">Payout of ₹14,500 Processed</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">2 Hours Ago</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Existing Products Table -->
+<section class="lg:col-span-12 bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant overflow-hidden">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-primary">Existing Products</h3>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-sm py-1 border border-outline-variant rounded-lg text-body-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span> Filter
+                            </button>
+<button class="flex items-center gap-xs px-sm py-1 border border-outline-variant rounded-lg text-body-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span> Export
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-[10px] tracking-widest border-b border-outline-variant">
+<th class="px-lg py-sm">PRODUCT</th>
+<th class="px-lg py-sm">BRAND</th>
+<th class="px-lg py-sm">PRICE</th>
+<th class="px-lg py-sm">CLICKS</th>
+<th class="px-lg py-sm">STATUS</th>
+<th class="px-lg py-sm text-right">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-lg py-md flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container-high rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A studio shot of a vibrant yellow fashion garment on a model, set against a clean white minimalist background. The lighting is crisp and editorial, highlighting the texture and high-fashion quality of the fabric. The aesthetic is modern, sleek, and perfectly aligned with a luxury fashion curator dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8tS1ZwQRIG2xFKHp9CL2iXt63HuHSUUPp1ITBmLwVFIP7JD4q7s5uwLhH-j74AM5VarfDd1j7jQIkrQow0ndh2HM4jHM-rTzBGkl7nBKAT6hLDf44yfkfGVoEgjZyApGURoVbEvXVYdvlZUlvsoSAdpLJyEGKh6fahsxVuEPjxXzzOkEOHCHbrh6Y-4QX8hwghzqsm4BofKwZIDsIUztK0aDdg3Ge9MoaDhFwpWRPiVH99SNOF1DYKk4JV29iJIdcKWdApJEZZYPn"/>
+</div>
+<span class="font-title-sm text-title-sm">Oversized Poplin Shirt</span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Ajio</td>
+<td class="px-lg py-md font-bold">₹1,899</td>
+<td class="px-lg py-md">2.4k</td>
+<td class="px-lg py-md">
+<span class="bg-green-100 text-green-800 px-sm py-1 rounded-full text-[10px] font-bold">ACTIVE</span>
+</td>
+<td class="px-lg py-md text-right space-x-sm">
+<button class="material-symbols-outlined text-primary hover:opacity-60" data-icon="edit">edit</button>
+<button class="material-symbols-outlined text-error hover:opacity-60" data-icon="delete">delete</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-lg py-md flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container-high rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-fashion editorial portrait of a model wearing a sophisticated neutral-toned outfit, captured with soft natural lighting in a contemporary urban setting. The overall mood is aspirational and premium, featuring a refined palette of beiges and off-whites. The visual style is minimalist and elegant, reflecting a high-end fashion brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrX7ypLHbTYhZx8ZvUdg8MaZoO78jMxOqdFl1yzINBJZdsxig_ghrFGTGJSPH7m6CZ4bCUXym0LXDYLXgHeNLeMrDzLL7QEAKHOzYDzJfVz44v-HxeXNgECBP5yQRNVXOHpUaPNPfIfQbNg4LZOU29z-eDqLRqjm2T-mFHiTCnUSKdFXAJsaybfeYWET-FQ15mzeOsH0WGZL0VoDdrWnOuTHQJwR6otkayb5-CUQz11JDH9cmj5Bl8dR04DHjp4KC2qY9M_yNTrQwu"/>
+</div>
+<span class="font-title-sm text-title-sm">High-Rise Tailored Trousers</span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Myntra</td>
+<td class="px-lg py-md font-bold">₹3,450</td>
+<td class="px-lg py-md">1.1k</td>
+<td class="px-lg py-md">
+<span class="bg-green-100 text-green-800 px-sm py-1 rounded-full text-[10px] font-bold">ACTIVE</span>
+</td>
+<td class="px-lg py-md text-right space-x-sm">
+<button class="material-symbols-outlined text-primary hover:opacity-60" data-icon="edit">edit</button>
+<button class="material-symbols-outlined text-error hover:opacity-60" data-icon="delete">delete</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-lg py-md flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container-high rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A stylized product shot of designer accessories arranged neatly on a polished stone surface. The composition uses geometric balance and sophisticated lighting to create a sense of luxury and curated taste. The color scheme is muted and high-contrast, emphasizing shadows and sharp highlights for a premium editorial look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARJy-IMLlj8o6kckH9UUP4UUQmqZX5w-jdolOYjJwtxP_s5NTe3biiA0lw5R7MUeF_kjlGEZ1X21svvrG6w6bqzbFXvHoHxso2T1fSK6_Urj5q6axzaxixCgJ8t25VRvexL9kBPovz3gOvXCZDdFt7cJla13NWHS6QC9Ub_0ZJjND7FBmxy5H7lH9lpRGvZfaT6XAkgrf-EHHWg0aLK9oa-qhyYVTWkFhytmRtFWlNmZDkAOTOBsZUkW8acAKaFFf2ayl1_oZyzMIV"/>
+</div>
+<span class="font-title-sm text-title-sm">Vegan Leather Crossbody Bag</span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Amazon</td>
+<td class="px-lg py-md font-bold">₹4,200</td>
+<td class="px-lg py-md">890</td>
+<td class="px-lg py-md">
+<span class="bg-surface-container-highest text-on-surface-variant px-sm py-1 rounded-full text-[10px] font-bold">DRAFT</span>
+</td>
+<td class="px-lg py-md text-right space-x-sm">
+<button class="material-symbols-outlined text-primary hover:opacity-60" data-icon="edit">edit</button>
+<button class="material-symbols-outlined text-error hover:opacity-60" data-icon="delete">delete</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-lg bg-surface border-t border-outline-variant flex items-center justify-between">
+<span class="text-body-md text-on-surface-variant">Showing 1-3 of 24 products</span>
+<div class="flex gap-xs">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-low transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-low transition-colors">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full px-grid-margin py-lg flex flex-col items-center text-center gap-sm mt-12 bg-surface-container-low">
+<h1 class="font-headline-md text-headline-md text-primary">STYLECURATE</h1>
+<div class="flex gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Terms</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Contact</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Affiliate Policy</a>
+</div>
+<p class="text-body-md text-secondary opacity-80">© 2024 StyleCurate India. Affiliate Disclosure: We may earn commissions from partner links.</p>
+</footer>
+</main>
+<!-- FAB (Suppressed on Admin Detail Dashboard for Focus, but showing contextually for 'New Item') -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center transition-transform hover:scale-110 active:scale-95 z-50">
+<span class="material-symbols-outlined text-[28px]" data-icon="add">add</span>
+</button>
+</body></html>

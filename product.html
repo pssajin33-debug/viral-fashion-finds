@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "outline-variant": "#cfc4c5",
+                        "surface-container-low": "#f3f3f3",
+                        "on-background": "#1b1b1b",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb4a6",
+                        "surface-bright": "#f9f9f9",
+                        "background": "#f9f9f9",
+                        "tertiary-container": "#380c06",
+                        "primary-fixed": "#e2e2e2",
+                        "on-primary-container": "#848484",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface": "#f9f9f9",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-surface-variant": "#4c4546",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#6f362c",
+                        "surface-tint": "#5e5e5e",
+                        "surface-container-highest": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e8e8e8",
+                        "on-tertiary-fixed": "#380c06",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#636451",
+                        "primary-container": "#1b1b1b",
+                        "tertiary-fixed": "#ffdad4",
+                        "secondary": "#5e604d",
+                        "surface-variant": "#e2e2e2",
+                        "outline": "#7e7576",
+                        "surface-dim": "#dadada",
+                        "secondary-container": "#e1e1c9",
+                        "inverse-primary": "#c6c6c6",
+                        "on-primary-fixed": "#1b1b1b",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#e4e4cc",
+                        "on-surface": "#1b1b1b",
+                        "on-secondary-fixed-variant": "#474836",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary-container": "#b87164",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "grid-margin": "16px",
+                        "xl": "48px",
+                        "lg": "32px",
+                        "grid-gutter": "12px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "button-text": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                        "title-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "button-text": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e2e2; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<header class="bg-surface dark:bg-surface flex justify-between items-center w-full px-grid-margin py-xs h-16 fixed top-0 z-50">
+<div class="flex items-center gap-md">
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<div class="font-headline-md text-headline-md tracking-tighter text-primary dark:text-primary-fixed-dim">STYLECURATE</div>
+<div class="flex items-center gap-md">
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</header>
+<main class="pt-16 max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row min-h-screen">
+<section class="w-full md:w-3/5 p-grid-margin">
+<div class="grid grid-cols-1 gap-grid-gutter">
+<div class="aspect-[3/4] overflow-hidden rounded-lg bg-surface-container-low group relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="High-end fashion editorial photography of a female model wearing a tailored oversized wool coat in a neutral beige tone. The lighting is soft and cinematic, with warm highlights dancing across the texture of the fabric. The setting is a minimalist architectural space with sharp lines and deep shadows, reflecting a luxury aesthetic with a palette of beige, cream, and deep espresso." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPdmRmI7zeLX-0mY1qZLtVEwCvUStttg_GnAo3NS1YBqxTtjR4TXcKPTJl23kXy7RROJ1OvOLdguTHwD55L96dGahWCBuo4N3wTAuGp_5sULRma9vuzmwx4SFaKh_rfPvNDJTSBeKrSJFvTPHbG0C1FXN1JFQqVS7HSGIoBfS9zFHYr0-4vgwerH-kuUSd6GwG5v9Xj86PZTkuXzuXgoWNAYyjmcSqjcjh-GaEjcYRhq9M6zzOflO8TxhjjEpYM6-vbA_GAqWrFHtu"/>
+<div class="absolute bottom-1/4 left-1/3 w-4 h-4 bg-white/60 rounded-full blur-[2px] cursor-pointer"></div>
+<div class="absolute top-1/2 right-1/4 w-4 h-4 bg-white/60 rounded-full blur-[2px] cursor-pointer"></div>
+</div>
+<div class="grid grid-cols-2 gap-grid-gutter">
+<div class="aspect-square overflow-hidden rounded-lg bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A close-up detail shot of high-quality wool fabric texture on a designer blazer. The shot emphasizes the intricate weave and the soft sheen of the material under natural morning light. The color is a sophisticated muted sage green, fitting into a minimalist and premium fashion brand identity. The focus is sharp on the lapel stitching, conveying craftsmanship and luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYkV__uxGIWbd83ll069CeATjiBakGmPGZh8L0Z6mUzkkrXtR3uPII6hpxUvtonpZzNCMVEjGIMi3laltpY2J5vI13RilQTupYtBOyATUnD0q5sifdF4d1ZDgAx0NCgXjJ6qDfAqPLXTQ38KR0HWxxN3ZUfjjsPP1n2r-kFEevOK6SReh28c4BTxLCvsNm6sSH0m1TzVkTCfuTlcnAcNqvyAMPJZingyUADshpeehNdoPpqlvTOILLmlf_Q3sl266c20khlJQ5akKO"/>
+</div>
+<div class="aspect-square overflow-hidden rounded-lg bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A full-length fashion shot of a model walking through a bright, sun-drenched urban environment. She is wearing a modern ensemble of silk trousers and a structured top in monochromatic white. The vibe is airy, optimistic, and highly aspirational. The lighting creates clean, sharp shadows on the ground, emphasizing a clean-cut, Gen-Z editorial aesthetic for a premium style guide." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXtdtu7QUah3Et5SrOHj4xsiUj8ji4gZ5K6l7_9DzgiMGnEQgUVP_cr1Sv5WbTpzRAKHIqejVAgP8mL-dFwNY0gwFFPKg6qFj9hxMMMQRLv_9Fa9rsgTfEIn3eNxiZgIdO6J2RvtPbz000ez0scNZq3QB6uTKdwfLAsq3jCXLg05I5WVoIhibtdPLmQZhfY-xRN6c3ZWNmP-0VGS59P76pEfaRqgUFHB_FP-dXcg_vNcKU5ULzumw9NhS9jbKtqKzBOO7wudjtFiuk"/>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full md:w-2/5 p-grid-margin">
+<div class="md:sticky md:top-24 flex flex-col gap-md">
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-xs">
+<div class="px-2 py-1 bg-surface-container border border-outline-variant rounded-full font-label-caps text-[10px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">verified</span> MYNTRA LUXE
+                            </div>
+<span class="text-on-surface-variant font-label-caps uppercase">Editorial Choice</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary">Sculpted Oversized Wool Overcoat</h1>
+<p class="font-title-sm text-title-sm text-secondary">₹18,499.00</p>
+</div>
+<div class="flex flex-col gap-sm border-y border-outline-variant py-md">
+<p class="text-on-surface-variant font-body-md leading-relaxed">
+                            Crafted from premium Italian melton wool, this overcoat redefines modern layering. Featuring a sharp peak lapel, dropped shoulders for a relaxed silhouette, and deep welt pockets. Designed for the discerning individual who values both form and function.
+                        </p>
+<div class="flex gap-xs">
+<div class="w-8 h-8 rounded-full bg-[#E5D3B3] border border-outline cursor-pointer ring-offset-2 ring-1 ring-primary"></div>
+<div class="w-8 h-8 rounded-full bg-[#2C2C2C] border border-outline cursor-pointer"></div>
+<div class="w-8 h-8 rounded-full bg-[#556B2F] border border-outline cursor-pointer"></div>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<button class="w-full bg-primary text-on-primary py-md font-button-text text-button-text uppercase tracking-widest hover:opacity-90 active:scale-[0.98] transition-all">
+                            View Product on Myntra
+                        </button>
+<div class="flex items-center justify-center gap-xs text-on-surface-variant font-label-caps">
+<span class="material-symbols-outlined text-sm">local_shipping</span> 
+                            Complimentary Shipping on orders above ₹5000
+                        </div>
+</div>
+<div class="mt-md p-md bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm mb-xs">
+<span class="material-symbols-outlined text-secondary">stylus</span>
+<h3 class="font-title-sm text-title-sm">Curator's Insights</h3>
+</div>
+<p class="text-on-surface-variant text-sm italic">
+                            "This piece is the cornerstone of a capsule wardrobe. Pair it with tonal knitwear for an effortless monochrome look that transitions from desk to dinner."
+                        </p>
+</div>
+</div>
+</section>
+</div>
+<section class="px-grid-margin py-xl border-t border-outline-variant mt-xl">
+<h2 class="font-headline-md text-headline-md mb-lg">Shop the Look</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-grid-gutter overflow-x-auto pb-md">
+<div class="flex flex-col gap-xs group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A pair of elegant cream-colored wide-leg silk trousers photographed against a soft beige backdrop. The lighting is diffused and even, showcasing the fluid drape and luxurious sheen of the fabric. The image captures a clean, minimalist fashion aesthetic perfect for a high-end product listing. The color palette is strictly tonal and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPS4FbmZQhcncqaWCgQmkhltGuxVH3I1OfJe-5PPHwVX3yU3XcAcknUqgfvD9ueV6JTB_AGPJaDRoSvr0943QHJr17eeHAZqmBsoX0XahapG0ZvlVybkeknZ2JKIhCwcwB7cyxQi0K4rZl6NhKsvfZUqxdHODKLeCYmFWtaLwo4FAEQ31LdR7RG_MtPEInS0wZFH5kP61tMyMosNHCFAWWdorUDVgzv_P0msDm-_NPoXaq_pB7Wn7D4WvwF4RZqlICHblmHRY6fKXJ"/>
+<button class="absolute bottom-xs left-xs right-xs bg-white/90 text-primary py-2 text-xs font-button-text uppercase tracking-tighter opacity-0 group-hover:opacity-100 transition-opacity">Quick View</button>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant">ZARA INDIA</span>
+<span class="font-title-sm text-sm">Silk Wide-Leg Trousers</span>
+<span class="font-body-md text-sm font-bold">₹4,990</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist studio shot of a crisp white cotton poplin shirt. The lighting is high-key and bright, emphasizing the clean lines and sharp collar of the garment. The background is a very light gray, maintaining a professional and editorial atmosphere. The overall mood is fresh, modern, and essential for a contemporary wardrobe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNhWgDvybQZ5AvtT5uskiORDseDssJaj3DozPbixFOLK_ZdAdFaU-bK25CGRqyYmiB1YKTABhqfIwEOjP6Ibw2Egjaxcyw37ORHTAvDFU_JPwhYdfCMSsmCz3Fvz4KoKlMHkWtwrWGUpxNLVzKCucdezwqBF2XQb4IBq2iDm5SHR90mEGIas1-6hXb55Fs6mrn5GI5OAV6NUTLwhLUbdnNGoazyUlSxaf4FIYb4ph1qPKDZeM85Fl47IPGoQFJPG8iKVs2MWEnc9Km"/>
+<button class="absolute bottom-xs left-xs right-xs bg-white/90 text-primary py-2 text-xs font-button-text uppercase tracking-tighter opacity-0 group-hover:opacity-100 transition-opacity">Quick View</button>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant">H&amp;M PREMIUM</span>
+<span class="font-title-sm text-sm">Cotton Poplin Shirt</span>
+<span class="font-body-md text-sm font-bold">₹2,299</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close-up of luxury leather pointed-toe boots in a deep mahogany brown. The leather has a subtle gloss finish, catching the soft studio lighting. The background is a textured warm beige, enhancing the rich color of the footwear. The composition is focused and architectural, representing high-end fashion accessory photography for an editorial platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_oQswL23ncT56VcV73V7mt1ulR5gKPBMU6sdLIcmDMO5AOImMy-AJnNU74msEgcbaxI58AhhRR-jdpkf9X0f2cqdQzYRLlMu6-ExkIEstSIzC6X5VBGBFEjVpTugHaaPtQhTAWuWmBMqxrBHZp9anvhvLnuMVEtCEZx_q2BamoyasCRMzsDM80koBvJfQ7kCr849cfp7R3cubsyKgEvtIv635qM1o5cibnbL0ipNdHGYtx_rvo0mMPGKf434S7-3gpq8D-Y20D6Mi"/>
+<button class="absolute bottom-xs left-xs right-xs bg-white/90 text-primary py-2 text-xs font-button-text uppercase tracking-tighter opacity-0 group-hover:opacity-100 transition-opacity">Quick View</button>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant">MANGO</span>
+<span class="font-title-sm text-sm">Pointed Leather Boots</span>
+<span class="font-body-md text-sm font-bold">₹8,590</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A designer leather handbag in a minimalist crescent shape, presented in a soft oatmeal color. The lighting creates gentle gradients on the curved surface of the bag, highlighting its premium construction and smooth texture. The setting is minimalist with a clean, light mode aesthetic, emphasizing luxury and contemporary style for a fashion curation site." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_JMn_xqzy7kWcACZX3f3UN3GHge66r6UPtl_pUEDKmHwYsTZwxNjvwsxdOI9b4y0BtihQRy6MApMqeL6SNkVTpRKkmOvUKxgunWr7EI5oHHEq_8tRKyjFoI6qp92p3uOTHv1C-6oBFYTeZlKUWhBv2C_YeUF_wneN2xKuh0J_bhhjLjzp0byuSlltor7prafttv2haZqKadwpI48OcYiW4RaYSW7DeG0-Mro5cjXG9e4aNWLnjdRDysTg2w4C4vdcSwTlnJM2xP8D"/>
+<button class="absolute bottom-xs left-xs right-xs bg-white/90 text-primary py-2 text-xs font-button-text uppercase tracking-tighter opacity-0 group-hover:opacity-100 transition-opacity">Quick View</button>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant">CHARLES &amp; KEITH</span>
+<span class="font-title-sm text-sm">Minimalist Shoulder Bag</span>
+<span class="font-body-md text-sm font-bold">₹6,999</span>
+</div>
+</div>
+<div class="hidden lg:flex flex-col gap-xs group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Elegant gold minimalist jewelry pieces including a thin chain necklace and small hoop earrings laid out on a silk fabric. The lighting is warm and glowing, creating sparkling highlights on the gold surfaces. The composition is artistic and lifestyle-oriented, following a high-fashion editorial style with a focus on delicate details and a luxurious warm-toned palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPRHnJzcQ5SvDXe65iZgCV9DjGwMiS4Dz7fmBIdQbpR1kxYm4rbn1tY9yctZb6nTbVne2zLNbTJxRTrUDJQLxthbqlCwnYBt9lHm-EspadqX848XU3ld1NlWupPp73fkTjRA3R09OlpMMHyar1zjZwpSg2SdABLy-MdoHj6sPTWnzkHMB0iLgcvHGEUz0e3g9qfuRA7Zx6CRyO9XbWX0KVRmPTphdkmZ512wbrVaAFg4UyKBh2GaF3DzTtYoRd8uYkc1eEiUTJm6OY"/>
+<button class="absolute bottom-xs left-xs right-xs bg-white/90 text-primary py-2 text-xs font-button-text uppercase tracking-tighter opacity-0 group-hover:opacity-100 transition-opacity">Quick View</button>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant">MISHO DESIGN</span>
+<span class="font-title-sm text-sm">Minimalist Gold Hoops</span>
+<span class="font-body-md text-sm font-bold">₹3,500</span>
+</div>
+</div>
+</div>
+</section>
+<section class="px-grid-margin py-xl bg-surface-container-low mb-16">
+<div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-lg">
+<div class="flex-1 flex flex-col gap-sm">
+<h2 class="font-headline-md text-headline-md">Stylist Notes</h2>
+<p class="text-on-surface-variant leading-relaxed">
+                        The "Sculpted Oversized Wool Overcoat" is our pick for the season's most versatile outer layer. Its proportions are intentionally exaggerated to allow for heavy knits underneath without compromising the architectural silhouette.
+                    </p>
+<div class="mt-md flex flex-col gap-xs">
+<h4 class="font-title-sm text-sm uppercase tracking-wider">How to Style</h4>
+<ul class="text-sm text-on-surface-variant space-y-2">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm pt-1">check</span> For a streetwear edge, pair with wide-leg denim and a chunky sneaker.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm pt-1">check</span> For the office, drape it over a tailored suit in a contrasting charcoal hue.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm pt-1">check</span> Keep accessories minimal—a leather crossbody and gold hoops are all you need.</li>
+</ul>
+</div>
+</div>
+<div class="flex-1 bg-surface-container rounded-xl overflow-hidden relative min-h-[300px]">
+<img class="w-full h-full object-cover" data-alt="An artistic fashion flat-lay showing a curated outfit of neutral pieces. The composition includes the beige wool coat, silk trousers, a small leather bag, and gold jewelry arranged elegantly on a clean white surface. The lighting is bright and airy with soft, natural-looking shadows. The image serves as a visual guide for the 'Stylist Notes' section, maintaining a professional and high-end aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZRTqpvooQH2UeWfZMOl2UXhJrBu_6jiIteV2U6iZoctZKdjOi4v_jOPq_hfdj3NW7wWKXN3P7em8ZMCndOwBzRJytChxFIpGLyxgOIwNgrEx-MN7Y3dV4WnN9J-KM_tpXwqeJ668bNczCuiDUMiixMfsCm19hRiOClB0S6yupahIPhYwjysKAj6pPx3aHB2m4MVivn8R1SiO8FplC3L3pwgrh1hPZyvvW07CQHUKQRJ7X3i9yPubN9jiWvN69wOIu90qP38Tztdcs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md text-white">
+<span class="font-label-caps text-[10px]">CURATED OUTFIT</span>
+<p class="font-title-sm">The "Quiet Luxury" Ensemble</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full px-grid-margin py-lg flex flex-col items-center text-center gap-sm mb-16 bg-surface-container-low">
+<div class="font-headline-md text-headline-md text-primary">STYLECURATE</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Terms</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Contact</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Affiliate Policy</a>
+</div>
+<p class="text-secondary dark:text-secondary-fixed font-body-md text-body-md mt-sm">
+            © 2024 StyleCurate India. Affiliate Disclosure: We may earn commissions from partner links.
+        </p>
+</footer>
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-16 px-4 bg-surface-container-lowest dark:bg-surface-container-lowest shadow-[0_-4px_20px_rgba(0,0,0,0.05)] md:hidden">
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-caps text-label-caps">Discover</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-caps text-label-caps">Categories</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-caps text-label-caps">Saved</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>STYLECURATE | Discover Fashion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "outline-variant": "#cfc4c5",
+                        "surface-container-low": "#f3f3f3",
+                        "on-background": "#1b1b1b",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb4a6",
+                        "surface-bright": "#f9f9f9",
+                        "background": "#f9f9f9",
+                        "tertiary-container": "#380c06",
+                        "primary-fixed": "#e2e2e2",
+                        "on-primary-container": "#848484",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface": "#f9f9f9",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-surface-variant": "#4c4546",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#6f362c",
+                        "surface-tint": "#5e5e5e",
+                        "surface-container-highest": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e8e8e8",
+                        "on-tertiary-fixed": "#380c06",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#636451",
+                        "primary-container": "#1b1b1b",
+                        "tertiary-fixed": "#ffdad4",
+                        "secondary": "#5e604d",
+                        "surface-variant": "#e2e2e2",
+                        "outline": "#7e7576",
+                        "surface-dim": "#dadada",
+                        "secondary-container": "#e1e1c9",
+                        "inverse-primary": "#c6c6c6",
+                        "on-primary-fixed": "#1b1b1b",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#e4e4cc",
+                        "on-surface": "#1b1b1b",
+                        "on-secondary-fixed-variant": "#474836",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary-container": "#b87164",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "grid-margin": "16px",
+                        "xl": "48px",
+                        "lg": "32px",
+                        "grid-gutter": "12px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "button-text": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                        "title-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "button-text": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-auto-rows: 10px;
+            gap: 12px;
+        }
+        .masonry-item {
+            grid-row-end: span 25;
+        }
+        .masonry-item.tall { grid-row-end: span 40; }
+        .masonry-item.short { grid-row-end: span 20; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface fixed top-0 w-full z-50 flex justify-between items-center px-grid-margin py-xs h-16">
+<div class="flex items-center gap-md">
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<h1 class="font-headline-md text-headline-md tracking-tighter text-primary dark:text-primary-fixed-dim">STYLECURATE</h1>
+</div>
+<div class="hidden md:flex gap-lg items-center">
+<nav class="flex gap-md">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps hover:opacity-80" href="#">Home</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold font-label-caps text-label-caps" href="#">Discover</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps hover:opacity-80" href="#">Categories</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps hover:opacity-80" href="#">Saved</a>
+</nav>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</div>
+</header>
+<main class="pt-16 min-h-screen flex">
+<!-- Sidebar Filter -->
+<aside class="hidden lg:block w-72 h-[calc(100vh-64px)] fixed left-0 overflow-y-auto border-r border-outline-variant p-md bg-surface">
+<div class="space-y-lg">
+<div>
+<h3 class="font-title-sm text-title-sm mb-sm">Categories</h3>
+<div class="flex flex-col gap-xs">
+<label class="flex items-center gap-xs cursor-pointer group">
+<input checked="" class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Streetwear</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer group">
+<input class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Minimalist Luxury</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer group">
+<input class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Ethnic Fusion</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer group">
+<input class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Y2K Aesthetic</span>
+</label>
+</div>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm mb-sm">Platforms</h3>
+<div class="flex flex-wrap gap-xs">
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-lowest text-label-caps font-label-caps hover:bg-surface-container-low transition-colors">Amazon</button>
+<button class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container text-label-caps font-label-caps">Myntra</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-lowest text-label-caps font-label-caps hover:bg-surface-container-low transition-colors">Flipkart</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-lowest text-label-caps font-label-caps hover:bg-surface-container-low transition-colors">Ajio</button>
+</div>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm mb-sm">Price Range</h3>
+<input class="w-full accent-primary h-2 bg-surface-container-high rounded-full appearance-none" type="range"/>
+<div class="flex justify-between mt-xs font-label-caps text-on-surface-variant">
+<span>₹500</span>
+<span>₹10,000+</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<section class="flex-1 lg:ml-72 p-md bg-surface-container-low min-h-screen">
+<!-- Feed Controls -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-sm mb-lg">
+<h2 class="font-display-lg text-display-lg">Curated Discoveries</h2>
+<div class="flex items-center gap-sm bg-surface-container-lowest px-sm py-xs rounded-lg shadow-sm border border-outline-variant">
+<span class="text-label-caps font-label-caps text-on-surface-variant">Sort by:</span>
+<select class="bg-transparent border-none focus:ring-0 font-title-sm text-title-sm py-0 pr-lg">
+<option>Trending Now</option>
+<option>Newest First</option>
+<option>Price: Low to High</option>
+</select>
+</div>
+</div>
+<!-- Masonry Feed -->
+<div class="masonry-grid">
+<!-- Item 1 -->
+<div class="masonry-item tall relative group overflow-hidden rounded-xl bg-surface-container-lowest">
+<img alt="Fashion curation" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A sophisticated editorial fashion photograph of a woman wearing a minimalist beige oversized blazer and pleated trousers. She is standing against a neutral-toned architectural background with soft, natural sunlight creating gentle shadows. The mood is aspirational and clean, emphasizing a luxury minimalist aesthetic with high-key lighting and a muted color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2TB1OuAOW_2c3BpCi05LlG4F-xBCNIaSBUk6-AEKHvenJp5T_F3k6wSAK7OjACfg1YWu6nhjIjBcUfEJfM47Yhw6p5cTZI5lPX1O1hwDLnBQxdXEuYe8sCL8O1ukoMDQx0LeRa1bjbqBY9FId9KGXrdqBP5adxWeUjad4azpbPH6_laV-Qluyc4gg6PH-dsPuYlywXeNkL1AAcfXf4XWfQDP4L7-eb3Q7rKA0JIS-RICPlg5ij1n5XDNAzrqlb20dJvNygBQRzFJH"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<div class="flex items-center gap-xs mb-xs">
+<span class="bg-surface px-xs py-[2px] rounded text-[10px] font-bold tracking-widest uppercase text-primary">MYNTRA</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-xs font-button-text text-button-text rounded-lg hover:bg-neutral-800 transition-colors">
+                            View Product
+                        </button>
+</div>
+<div class="absolute top-xs right-xs bg-white/90 backdrop-blur-md p-xs rounded-full shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="bookmark">bookmark</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="masonry-item relative group overflow-hidden rounded-xl bg-surface-container-lowest">
+<img alt="Accessory curation" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A high-fashion close-up shot of gold statement jewelry and a black leather handbag resting on a marble surface. The lighting is dramatic and moody, with sharp reflections on the metallic surfaces. The color story is elegant, focusing on gold, deep black, and ivory tones, creating a premium and luxurious editorial atmosphere suitable for a fashion discovery platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvNxoFRmNVBmlufLQwVo8aLSUvmmKiDxJqxvGaLhDx5zPgVwKOlDwrJ1y5GNq7_tjb5m8Z1w_0tnCZHwYXku9FtFoy62TpPnm0seNm_u6xK8W0Rtn9UMNgvg9JKI-M5SvTAk2BzKBGk_nG7wNJeQpLrS0MagZlD9zbnNhj50W4X9u-BMa8hXhCMpywaE_rz0mgLN_f8X4B9FAv5mlL338ZhSzOiyWw17yo7Vys45zHuZDtgV8sK_G6ZLcsNnxMIQ_KvP7ZBf0sv_bJ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<div class="flex items-center gap-xs mb-xs">
+<span class="bg-surface px-xs py-[2px] rounded text-[10px] font-bold tracking-widest uppercase text-primary">AMAZON</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-xs font-button-text text-button-text rounded-lg hover:bg-neutral-800 transition-colors">
+                            View Product
+                        </button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="masonry-item short relative group overflow-hidden rounded-xl bg-surface-container-lowest">
+<img alt="Streetwear curation" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A dynamic urban streetwear portrait of a young man in a graphic hoodie and wide-leg denim. The setting is a vibrant city street with neon signs and blurred traffic in the background. The aesthetic is Gen-Z focused, high-energy, and colorful, using a rich palette of deep blues and electric pinks, captured with a cinematic wide-angle lens for a social media influencer feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuQcotBZHsudisLGo2jIXf-BA3ZCREEo5h7vjYQjn_F_-9q6n4bAdBtjoZ04AwzFDwZCDNinLJjLygDa7PuSwNFANq1Nqhu3vumHoY0F4HSVEQer6LhN-hWVGo2-THLcLQbJ2imoOWp6vjXGdPUqdg6C-oCrINZQNAI3pzusj4F2td721HwVYfQjDz8FuEi7wWiU87Iwo_V7J9v_5ir2UUWOQSvF3hDysFKbM2Ockkxp9NDh93yfKHgRq6-EWvt2qsaqZld3ByWBg1"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<div class="flex items-center gap-xs mb-xs">
+<span class="bg-surface px-xs py-[2px] rounded text-[10px] font-bold tracking-widest uppercase text-primary">AJIO</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-xs font-button-text text-button-text rounded-lg hover:bg-neutral-800 transition-colors">
+                            View Product
+                        </button>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="masonry-item tall relative group overflow-hidden rounded-xl bg-surface-container-lowest">
+<img alt="Resort wear" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A sun-drenched editorial image of flowing resort wear, featuring a silk floral dress draped over a vintage chair in a Mediterranean villa. Soft, dappled light filters through palm leaves, creating a peaceful and breezy atmosphere. The color palette is warm and inviting, dominated by pastel roses, sage greens, and soft beiges, conveying a sense of relaxed luxury and effortless style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpoX5LhZw9D8oOfH4GZRLeMHx1fWDDqWRjvAfNL_AGzEfEVfEi3r6_Cz6OspnM_Y6nV2xwjUxK5JGrkToZRdLViCgU-T3gd50JDuopx9DmYDPGAs0reGQIvee_64W-ste60RigOUmvETi1p-HCeXh9T1R-8la2PKcYLo01jyDrq-5-yw-eOVM_M9WPFAiYEJfnIYKuSHYF-pCvESEFDdcJyfviSL5fhudYze1tOeVNGDeSd0h6ZafBRjWewpkjo7kquZsk8M27TLme"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<div class="flex items-center gap-xs mb-xs">
+<span class="bg-surface px-xs py-[2px] rounded text-[10px] font-bold tracking-widest uppercase text-primary">FLIPKART</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-xs font-button-text text-button-text rounded-lg hover:bg-neutral-800 transition-colors">
+                            View Product
+                        </button>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="masonry-item relative group overflow-hidden rounded-xl bg-surface-container-lowest">
+<img alt="Sneaker discovery" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="An artistic studio shot of limited edition sneakers floating in mid-air against a clean, off-white background. Professional soft-box lighting highlights the premium leather textures and stitching details. The composition is modern and minimalist, focusing on a monochrome aesthetic with sharp contrast, designed to appeal to sneaker enthusiasts and collectors seeking high-end discovery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7ZNFy0YyOdIUEuGR3lRR3n3Z2jy-IBNrS7ywfHojHTBCUaueSx3HZfgWMnHbV5gEluxAxypfKQO5W-7Mz0cdQ3btVB-KRHgX802_RKCwutSI5_ef9NscZ3vjKbIaL7H_CeKj4EiAKVc7X75S0FBKANGmNn7fnRnlIy12wO43gRfZRvyMkZ3oDmW99h4-2kAZs-7Y1Va_lyn-ViSx3HKffZBIgQ77hwZ2IMFDIY9XIFSdm5Hg0aZGEBaxQsHnbHq2hWxq2NCTcqt5a"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<div class="flex items-center gap-xs mb-xs">
+<span class="bg-surface px-xs py-[2px] rounded text-[10px] font-bold tracking-widest uppercase text-primary">MYNTRA</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-xs font-button-text text-button-text rounded-lg hover:bg-neutral-800 transition-colors">
+                            View Product
+                        </button>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="masonry-item tall relative group overflow-hidden rounded-xl bg-surface-container-lowest">
+<img alt="Outerwear curation" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A professional fashion editorial of a classic trench coat paired with chunky knits, set in a foggy park during late autumn. The lighting is diffused and cool-toned, creating a sense of seasonal elegance. The visual style is rooted in luxury minimalism, using a sophisticated range of earthy tones like camel, espresso, and slate gray to showcase premium winter style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8zYQwpN49pP3dFtkzaaZRKVTVchVw-pPc43BAYk8sOjbBylN6XAqluYltyoW2DM0_JnZ0RxJCgve39s4d3cfNPejDMXKMRmuS2MI2myU94XASCuWiNe7Nr3Ypy5bTg92ky7aNUfZeSWOZIP_ZzgECOFVDuMN4G1IJ_njOr5RxuAT4V6P5ogF_rRpdtbTa6nIz_qCsgheymSXL-GljrCSEF_lW-vIrD20wZ_RR4_TGVd8ta-4cKx0ruck11MlCZ-n-33rkADNGJFxY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-sm">
+<div class="flex items-center gap-xs mb-xs">
+<span class="bg-surface px-xs py-[2px] rounded text-[10px] font-bold tracking-widest uppercase text-primary">AMAZON</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-xs font-button-text text-button-text rounded-lg hover:bg-neutral-800 transition-colors">
+                            View Product
+                        </button>
+</div>
+</div>
+</div>
+<!-- Load More -->
+<div class="flex justify-center mt-xl mb-xl">
+<button class="px-xl py-md border-2 border-primary text-primary font-bold tracking-widest uppercase hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+                    Explore More Curation
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-grid-margin py-lg flex flex-col items-center text-center gap-sm bg-surface-container-low dark:bg-surface-container-low mb-16 lg:mb-0">
+<h2 class="font-headline-md text-headline-md text-primary">STYLECURATE</h2>
+<div class="flex gap-md flex-wrap justify-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Affiliate Policy</a>
+</div>
+<p class="font-body-md text-body-md text-secondary dark:text-secondary-fixed">
+            © 2024 StyleCurate India. Affiliate Disclosure: We may earn commissions from partner links.
+        </p>
+</footer>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-16 px-4 bg-surface-container-lowest dark:bg-surface-container-lowest shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-caps text-label-caps">Discover</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-caps text-label-caps">Categories</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span class="font-label-caps text-label-caps">Saved</span>
+</div>
+</nav>
+</body></html>
